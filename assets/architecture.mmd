@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph Data["Data"]
+        direction TB
+        A["driving_log.csv"] --> B["Center camera JPGs"]
+        B --> C["8,036 frames 160x320"]
+    end
+    subgraph Prep["Preprocessing"]
+        direction TB
+        D["preprocess_image"] --> E["augment_image"]
+        E --> F["Train / val / test"]
+    end
+    subgraph Net["build_nvidia_model"]
+        direction TB
+        G["Conv 5x5 x3 + BN"] --> H["Conv 3x3 x2 + BN"]
+        H --> I["Dense 100-50-10"]
+        I --> J["Steering angle"]
+    end
+    subgraph Eval["Evaluation"]
+        direction TB
+        K["RMSE · MAE · R²"] --> L["Tolerance accuracy"]
+        L --> M["DrivingSimulator replay"]
+        M --> N["Interactive CLI"]
+    end
+    Data --> Prep
+    Prep --> Net
+    Net --> Eval
